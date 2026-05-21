@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Khusus buat adek hehe 🤍</title>
+
+  <style>
+    body {
+      margin:0;
+      font-family: 'Comic Sans MS', cursive;
+      background: linear-gradient(135deg, #ffd6e8, #d6ecff);
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      height:100vh;
+    }
+
+    .card {
+      background:white;
+      padding:30px;
+      border-radius:25px;
+      width:320px;
+      text-align:center;
+      box-shadow:0 10px 30px rgba(0,0,0,0.1);
+      animation: fadeIn 1s ease;
+    }
+
+    button {
+      margin-top:15px;
+      padding:10px 20px;
+      border:none;
+      border-radius:20px;
+      background:#ff9ecb;
+      color:white;
+      cursor:pointer;
+    }
+
+    button:hover {
+      background:#ff7bb5;
+    }
+
+    @keyframes fadeIn {
+      from {opacity:0; transform:translateY(20px);}
+      to {opacity:1;}
+    }
+
+    /* popup akhir */
+    #popup {
+      display:none;
+      position:fixed;
+      top:0; left:0;
+      width:100%; height:100%;
+      background:rgba(0,0,0,0.6);
+      align-items:center;
+      justify-content:center;
+    }
+
+    .popup-content {
+      background:white;
+      padding:25px;
+      border-radius:20px;
+      text-align:center;
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <div class="card" id="card">
+    <h2>Hey You 🫵🏻❗</h2>
+    <p id="text">Kakak punya sedikit sesuatu buat adekk</p>
+    <button onclick="next()">Baca yaa 🤍</button>
+  </div>
+
+  <audio id="music" autoplay loop>
+    <source src="laguu.mp3" type="audio/mpeg">
+  </audio>
+
+  <!-- FOTO POPUP -->
+  <div id="photoPopup" style="
+    display:none;
+    position:fixed;
+    top:0; left:0;
+    width:100%; height:100%;
+    background:rgba(0,0,0,0.6);
+    align-items:center;
+    justify-content:center;
+  ">
+    <div style="
+      background:white;
+      padding:20px;
+      border-radius:20px;
+      text-align:center;
+    ">
+      <img id="photoImg" src="foto8.jpg" style="width:200px; border-radius:15px;"><br><br>
+      <p id="photoText">Kiw cewek cantik, sendirian aja nih? Main sama kakak yukk</p>
+      <button onclick="nextPhotoSlide()">Lanjuttttt</button>
+    </div>
+  </div>
+
+  <script>
+  let slideIndex = 0;
+
+  const slides = [
+    {
+      img: "foto8.jpg",
+      text: "Kiw cewek cantik, sendirian aja nih? Main sama kakak yuk"
+    },
+    {
+      img: "foto4.jpg",
+      text: "Kakak punya bunga buat cewek cantik, mau diambil gak, ntikk?? "
+    },
+    {
+      img: "foto10.jpg",
+      text: "Kalo gak diambil nanti kakak sedih kayak gini lho..."
+    },
+    {
+      img: "foto16.jpg",
+      text: "Apaaa????? Kurang Besarrr???!!!"
+    },
+    {
+      img: "foto9.jpg",
+      text: "SIAP!! 🫡🫡🫡 ini besarrrRRRRnya udah melebihi kakak nihhh"
+    },
+    {
+      img: "foto13.jpg",
+      text: "WKWKWKWK. Udah ah, bagiannya serius gak sih??"
+    },
+    {
+      img: "foto2.jpg",
+      text: "Happy Graduation, adekkk. You made it this far, and i`m really proud of you, really"
+    },
+    {
+      img: "foto2.jpg",
+      text: "From all the tiring days, late nights, and everything in between"
+    },
+    {
+      img: "foto14.jpg",
+      text: "You didn`t give up and look at you now 💐"
+    },
+    {
+      img: "foto4.jpg",
+      text: "You deserve this moment, and all the good things coming next"
+    },
+    {
+      img: "foto6.jpg",
+      text: "From now on, i`ll always be rooting for you"
+    },
+    {
+      img: "foto13.jpg",
+      text: "And ummm, maybe this is a little selfish"
+    },
+    {
+      img: "foto1.jpg",
+      text: "I hope i can still be part of your story"
+    },
+    {
+      img: "foto1.jpg",
+      text: "Hehe :3"
+    }
+  ];
+
+  function nextPhotoSlide(){
+    slideIndex++;
+
+    if(slideIndex < slides.length){
+      document.getElementById("photoImg").src = slides[slideIndex].img;
+      document.getElementById("photoText").innerHTML = slides[slideIndex].text;
+    } else {
+      // kalau udah habis → lanjut ke popup terakhir
+      document.getElementById("photoPopup").style.display = "none";
+      document.getElementById("popup").style.display = "flex";
+    }
+  }
+  </script>
+
+  <!-- POPUP AKHIR -->
+  <div id="popup">
+    <div class="popup-content">
+      <h2>Eits, belum selesaiii </h2>
+      <p>Kakak punya sesuatu buat adek 💌</p>
+      <button onclick="goToLink()">Buka yaa 💗</button>
+    </div>
+  </div>
+
+ <script>
+  let step = 0;
+  let musicStarted = false;
+
+  function next() {
+    const text = document.getElementById("text");
+    const music = document.getElementById("music");
+
+    if(!musicStarted){
+      music.play();
+      musicStarted = true;
+    }
+
+    step++;
+
+    if(step == 1){
+      text.innerHTML = "Hai hai halooo, adekkkkk";
+    }
+    else if(step == 2){
+      text.innerHTML = "Sebelumnya, tolong baca pelan-pelan aja yaaa";
+    }
+    else if(step == 3){
+      text.innerHTML = "Kakak bikin web (abal-abal) ini khusus buat adekk. Semoga suka yaaa :D";
+    }
+    else if(step == 4){
+      text.innerHTML = "Adekk, selamat atas kelulusannyaaa 🥳🥳";
+    }
+    else if(step == 5){
+      text.innerHTML = "Kakak bener-bener bangga sama adekkk";
+    }
+    else if(step == 6){
+      text.innerHTML = "Gimana rasanya setelah menjadi ORANG DEWASA? seru kan?? wkwkwk, selamat datang di dunia orang dewasa (kakak udah kejebak huft)";
+    }
+    else if(step == 7){
+      text.innerHTML = "Tapi amang ajaa, kakak yakin adek pasti bisa survive kok. Soalnya adek udah berhasil ngelewatin masa-masa sekolah yang melelahkan itu (ditambah dunia per-dramaannya wkwk)";
+    }
+    else if(step == 8){
+      text.innerHTML = "Mungkin adek sekarang belum jadi siapa-siapa, tapi jujur kakak seneng dan bersyukur bisa bareng sama adek di momen ini 🤭";
+    }
+    else if(step == 9){
+      text.innerHTML = "Kakak mau minta maaf sama adek karena belum bisa hadir secara langsung di sana :/";
+    }
+    else if(step == 10){
+      text.innerHTML = "Maaf juga kakak cuma bisa ngirim beginian untuk ngerayain hari bahagia adek :((";
+    }
+    else if(step == 11){
+      text.innerHTML = "Tapi kakak harap adek tetap ngerasain apa niat kakak sebenarnyaa yaaa!! Semoga perasaan seneng (dari jauh) kakak ini nyampe ke adek ^_^";
+    }
+    else if(step == 12){
+      document.getElementById("photoPopup").style.display = "flex";
+    }
+  }
+  let photoStep = 0;
+
+    function nextToLink(){
+    document.getElementById("photoPopup").style.display = "none";
+    document.getElementById("popup").style.display = "flex";
+  }
+
+  function goToLink(){
+    window.open("https://digibouquet.vercel.app/bouquet/0bcf7dcc-fd36-44a2-a245-6e5501a54dde", "_blank");
+  }
+</script>
+
+</body>
+</html>
